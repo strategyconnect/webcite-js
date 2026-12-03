@@ -148,7 +148,7 @@ Set `WEBCITE_API_URL` or pass `baseUrl`:
 const client = new Webcite({ baseUrl: 'https://webcite.internal.example.com' });
 ```
 
-The default is `https://api.webcite.co`. A key works only against the environment that issued it.
+The default is `https://api.webcite.co`. A key works only against the environment that issued it. The base URL must use `https://`; plain `http://` is accepted only for localhost. The client follows redirects itself: it drops the API key when a redirect leaves the API origin and does not re-send a request body there.
 
 ## Errors
 
