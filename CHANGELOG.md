@@ -3,7 +3,7 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-11-25)
 
 First version.
 
