@@ -23,6 +23,13 @@ test('verify sends the documented request and returns the saved response', async
   assert.equal(result.usage?.credits, 4);
 });
 
+test('a citation exposes the passage the response carries, typed without a cast', async () => {
+  const { client } = recorder([json(201, load('claim-great-wall.json'))]);
+  const result: VerifyResponse = await client.verify(CLAIM);
+  const text: string | undefined = result.claim_groups?.[0]?.citations?.[0]?.passage?.text;
+  assert.match(text ?? '', /isn't visible from the moon/);
+});
+
 test('verify passes options without inventing defaults', async () => {
   const { client, sent } = recorder();
   await client.verify('x', { include_stance: false, source_urls: ['https://a.example'] });
