@@ -3,7 +3,7 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.2 (2026-12-08)
 
 - The `Citation` type declares the optional `deep_link` field that verify responses return
   when the API could bind the passage to the page it read, so reading `citation.deep_link`
