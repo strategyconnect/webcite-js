@@ -43,7 +43,7 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 
 ## Check one page and link to the passage
 
-To check one page and link to the passage: call verify with `source_urls: [url]`, read the citation whose `url` matches and its `stance`, then pass its `passage.text` (or `snippet`) and `url` to `sourcePreview`. Print `deep_link` when `binding.method` is `exact` or `normalized`; otherwise print the page URL and `binding.matched_text`.
+To check one page and link to the passage: call verify with `source_urls: [url]`, read the citation whose `url` matches and its `stance`, and read `deep_link` on the citation when present. That is one call: `passage.text` is the passage and `deep_link` opens the page at it. The API returns `deep_link` only when it bound the passage to the page it read, so a citation can lack it. Otherwise pass the citation's `passage.text` (or `snippet`) and `url` to `sourcePreview`, and print its `deep_link` when `binding.method` is `exact` or `normalized`; failing that, print the page URL and `binding.matched_text`.
 
 ```ts
 import { Webcite } from "webcite";
@@ -57,7 +57,11 @@ const result = await client.verify(
 for (const group of result.claim_groups ?? []) {
   for (const citation of group.citations ?? []) {
     if (citation.url !== url) continue;
-    console.log(citation.stance);
+    console.log(citation.stance, citation.passage?.text ?? citation.snippet);
+    if (citation.deep_link) {
+      console.log(citation.deep_link);
+      continue;
+    }
     const preview = await client.sourcePreview({ url, quote: citation.passage?.text ?? citation.snippet });
     const binding = preview.binding as { method?: string };
     const found = binding.method === "exact" || binding.method === "normalized";

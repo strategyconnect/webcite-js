@@ -52,6 +52,8 @@ export interface Citation {
   readonly url?: string;
   readonly snippet?: string;
   readonly passage?: { readonly text?: string; readonly sha256?: string };
+  /** Link that opens the page at the passage. Present only when the API could bind the passage to the page. */
+  readonly deep_link?: string;
   readonly status?: string;
   readonly source_type?: string;
   readonly stance?: string;
