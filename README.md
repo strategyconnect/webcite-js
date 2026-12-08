@@ -1,11 +1,6 @@
 # Webcite TypeScript SDK and CLI
 
-Webcite is an API for document parsing and claim verification. It reads PDFs, scans,
-spreadsheets and office files into Markdown with per-page provenance, checks claims against
-web sources or your own documents, and returns citations bound to the quotes that support or
-contradict them. On ParseBench 2, Webcite extraction scored 91.74 overall (ranking pending
-approval by LlamaIndex). This package is the official TypeScript client and command line tool
-for the [Webcite API](https://webcite.co/api-docs).
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is the official TypeScript client and command line tool for the [Webcite API](https://webcite.co/api-docs). Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 ```bash
 npm install webcite
@@ -38,8 +33,40 @@ contradicted 4
 contradicts https://www.nasa.gov/image-article/great-wall/
 ```
 
-A verification costs 4 credits with the default stance and verdict. The Free plan includes
-100 credits.
+A verification costs 4 credits with the default stance and verdict. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
+
+In its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
+
+## Who makes Webcite
+
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
+
+## Check one page and link to the passage
+
+To check one page and link to the passage: call verify with `source_urls: [url]`, read the citation whose `url` matches and its `stance`, then pass its `passage.text` (or `snippet`) and `url` to `sourcePreview`. Print `deep_link` when `binding.method` is `exact` or `normalized`; otherwise print the page URL and `binding.matched_text`.
+
+```ts
+import { Webcite } from "webcite";
+
+const client = new Webcite(); // reads WEBCITE_API_KEY
+const url = "https://en.wikipedia.org/wiki/Apollo_11";
+const result = await client.verify(
+  "Armstrong and Aldrin landed in the Sea of Tranquility on July 20 at 20:17 UTC.",
+  { source_urls: [url] },
+);
+for (const group of result.claim_groups ?? []) {
+  for (const citation of group.citations ?? []) {
+    if (citation.url !== url) continue;
+    console.log(citation.stance);
+    const preview = await client.sourcePreview({ url, quote: citation.passage?.text ?? citation.snippet });
+    const binding = preview.binding as { method?: string };
+    const found = binding.method === "exact" || binding.method === "normalized";
+    console.log(found ? preview.deep_link : url);
+  }
+}
+```
+
+When you pass `source_urls`, `verdict.result` still measures independent corroboration, so one supporting page can return `partially_supported`. To answer whether that page supports the claim, read the citation's `stance`.
 
 ## Parse a document
 
@@ -67,6 +94,14 @@ Uploading is free. Extraction is charged per page at cost. Check `state` before 
 `markdown`: `complete: false` and `lost` name parts that were not recovered. The request stays
 open until every page is read; there is no job to poll. `extractPages()` returns anchored
 chunks for indexing and `extractFigures()` returns every recognised number with its source.
+
+To print each unit's page and text:
+
+```ts
+for (const unit of doc.units ?? []) console.log(unit.provenance?.page, unit.text);
+```
+
+Local MCP server for files on disk: `npx -y webcite-mcp-server` (reads `WEBCITE_API_KEY`).
 
 ## Check quotes against sources
 

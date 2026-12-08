@@ -1,7 +1,7 @@
 {
   "name": "webcite",
-  "version": "0.1.0",
-  "description": "Parse documents to Markdown and verify claims against sources, with citations bound to quotes. TypeScript SDK and CLI for the Webcite API.",
+  "version": "0.1.1",
+  "description": "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. TypeScript SDK and CLI.",
   "keywords": [
     "pdf-to-markdown",
     "document-parsing",
@@ -15,9 +15,13 @@
     "source-search",
     "ai-agents",
     "mcp",
-    "webcite"
+    "webcite",
+    "source-attribution",
+    "number-checks",
+    "table-extraction",
+    "evidence-layer"
   ],
-  "homepage": "https://webcite.co/api-docs",
+  "homepage": "https://webcite.co",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/strategyconnect/webcite-js.git"

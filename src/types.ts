@@ -51,6 +51,7 @@ export interface Citation {
   readonly title?: string;
   readonly url?: string;
   readonly snippet?: string;
+  readonly passage?: { readonly text?: string; readonly sha256?: string };
   readonly status?: string;
   readonly source_type?: string;
   readonly stance?: string;

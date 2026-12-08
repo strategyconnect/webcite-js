@@ -3,6 +3,27 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
+## 0.1.1
+
+Package listing and README, plus the security fixes from the 2026-12-03 audit, which were
+merged after 0.1.0 was published.
+
+- The package description, keywords and homepage describe Webcite in the same words as
+  [webcite.co](https://webcite.co).
+- The README opens with what Webcite is, the install line, a first call, current plan prices
+  and who makes Webcite. The ParseBench 2 sentence matches the site.
+- `llms.txt` carries the same description and maker paragraph.
+- README fixes from the 8 December 2026 agent docs tests: the first paragraph says Webcite is
+  not the WebCite archive and names `WEBCITE_API_KEY`; a recipe checks one page and links to
+  the passage, with a note on the verdict when `source_urls` is set; the parse example prints
+  each unit's page and text; the local MCP server command is named.
+- The `Citation` type declares the optional `passage` field (`text`, `sha256`) that verify
+  responses already return, so reading `citation.passage?.text` needs no cast. Types only.
+- `baseUrl` and `WEBCITE_API_URL` must use `https://`; plain `http://` is accepted only for
+  localhost.
+- The client follows redirects itself: it drops the API key when a redirect leaves the API
+  origin and does not re-send a request body there.
+
 ## 0.1.0 (2026-11-25)
 
 First version.
