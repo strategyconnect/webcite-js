@@ -1,6 +1,6 @@
 {
   "name": "webcite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. TypeScript SDK and CLI.",
   "keywords": [
     "pdf-to-markdown",
