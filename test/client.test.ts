@@ -30,6 +30,21 @@ test('a citation exposes the passage the response carries, typed without a cast'
   assert.match(text ?? '', /isn't visible from the moon/);
 });
 
+test('a citation exposes the passage link when the response carries one, and none otherwise', async () => {
+  const { client } = recorder([json(201, load('claim-passage-link.json')), json(201, load('claim-great-wall.json'))]);
+  const linked = (await client.verify('x', { source_urls: ['https://pages.example.org/apollo'] })).claim_groups?.[0]
+    ?.citations?.[0];
+  const link: string | undefined = linked?.deep_link;
+  assert.equal(
+    link,
+    `${linked?.url}#:~:text=After%20a%20three-day%20transit%2C%20Armstrong%20and%20Aldrin%20descended%20to%20the%20surface%20aboard`,
+  );
+  assert.match(linked?.passage?.text ?? '', /^After a three-day transit, Armstrong and Aldrin/);
+  const older = (await client.verify(CLAIM)).claim_groups?.[0]?.citations?.[0];
+  assert.equal(older?.deep_link, undefined);
+  assert.equal(older?.deep_link ?? older?.url, 'https://www.nasa.gov/image-article/great-wall/');
+});
+
 test('verify passes options without inventing defaults', async () => {
   const { client, sent } = recorder();
   await client.verify('x', { include_stance: false, source_urls: ['https://a.example'] });

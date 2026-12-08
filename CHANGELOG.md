@@ -3,6 +3,14 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- The `Citation` type declares the optional `deep_link` field that verify responses return
+  when the API could bind the passage to the page it read, so reading `citation.deep_link`
+  needs no cast. Types only; a response without the field is unchanged.
+- The README recipe for checking one page and linking to the passage reads `deep_link` from
+  the verify citation first, and calls `sourcePreview` only when the citation has none.
+
 ## 0.1.1
 
 Package listing and README, plus the security fixes from the 2026-12-03 audit, which were
