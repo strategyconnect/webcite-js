@@ -3,6 +3,10 @@
 All notable changes to this package are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
+## 0.1.3 (2026-12-09)
+
+- README: read a PDF page by page; check the numbers in a document.
+
 ## 0.1.2 (2026-12-08)
 
 - The `Citation` type declares the optional `deep_link` field that verify responses return
